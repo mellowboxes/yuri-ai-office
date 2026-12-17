@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ゆり姉のAIオフィス</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9ed;color:#132e4c;font-family:"Yu Gothic",Meiryo,sans-serif;text-align:center}
+header{background:linear-gradient(115deg,#10243d,#1c4065,#10243d);color:#fff9e9;padding:17px 0 15px;}
+h1,h2,p{margin:0}
+h1{font: bold clamp(23px,6.7vw,38px) "Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif;letter-spacing:.055em;-webkit-text-stroke:.35px}
+header p{margin-top:7px;color:#ffe2a6;letter-spacing:.12em;font-size:15px}
+a{color:inherit;text-decoration:none}
+main{width:min(92%,820px);margin:clamp(14px,2vw,22px) auto 48px}
+.art{display:block;position:relative;overflow:hidden;border-radius:inherit}
+.art img{position:absolute;max-width:none;height:auto}
+main:has(#home:not([hidden])){width:100%;margin-top:0}
+#home .room{width:92%}
+.office{aspect-ratio:798/278}
+.office img{width:192.36%;left:-.25%;top:-85%}
+.muse img{width:419.4%;left:-109.7%;top:-199%}
+.muse{aspect-ratio:366/338;border-radius:14px}
+.label{display:flex;align-items:center;justify-content:center;gap:12px;color:#926520;font:bold 15px Georgia;letter-spacing:.2em;margin:17px auto 8px}
+#home .label{white-space:nowrap;letter-spacing:.14em;gap:9px}#home .label svg{flex:none}.label:before,.label:after{content:"";width:55px;height:1px;background:#c99b50}
+svg{vertical-align:middle;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+h2{font-size:clamp(16px,4.65vw,26px)}
+.room{display:flex;align-items:center;padding:9px;gap:4%;background:#fffdf7;border:1px solid #d5b675;border-radius:20px;box-shadow:0 6px 18px #64400915;margin:8px auto;max-width:470px;text-align:left}
+.room .art{width:28%;flex:none}
+.room strong{display:block;font-size:clamp(16px,4.4vw,20px)}
+.room>span:last-child{flex:1;text-align:center;padding-right:4%}.room .cta{max-width:170px;margin-inline:auto}
+.cta,button{display:block;background:#163756;color:white;border:1px solid #ceac68;border-radius:30px;font:bold 16px inherit;padding:12px 16px;min-height:48px;text-align:center;margin-top:12px}
+.cta{font-weight:bold;font-size:14px;margin-top:6px;min-height:0;padding:6px 16px}
+.room:hover .cta,button:enabled:hover{background:#275479}
+#detail{max-width:470px;margin:auto}
+.back{display:block;text-align:left;font-weight:bold;padding:12px 0 18px}
+.summary{display:flex;align-items:center;gap:5%;text-align:left;margin:0}
+#detail .art{width:29%;max-width:122px;flex:none;box-shadow:0 0 0 2px #d4b372}
+#detail .label{display:block;margin:0 0 6px;font-size:clamp(12px,3.5vw,15px)}
+#detail .label:before,#detail .label:after{display:none}
+#detail h2{font-size:clamp(15px,4.55vw,23px)}
+#detail p{margin:6px 0 0;font-size:14px}
+button,textarea{width:100%;font:inherit;font-weight:bold;cursor:pointer}
+button{width:min(100%,196px);margin:8px auto;min-height:40px;padding:7px 12px;font-size:14px}
+button[hidden]{display:none}
+button:disabled{background:#eae5da;color:#655f56;border-color:#d2c9b8;cursor:default}
+textarea{height:12em;padding:14px;font-weight:400;cursor:text}
+video{max-width:100%}
+
+@media(max-width:360px){.cta{padding:6px 10px;font-size:14px}}
+.present{padding:11px;border:1px solid #d5b675;border-radius:20px;background:#fffdf7}
+#detail h2{font-size:clamp(13px,4.1vw,19px)}
+#detail .label{font-size:clamp(11px,3.2vw,14px);letter-spacing:0!important}
+#detail p{font-size:12px}
+#notice:empty{display:none}
+#receive{width:auto;font-size:13px;margin:6px 0 0;min-height:32px;padding:5px 13px}
+.copy{position:absolute;top:8px;right:8px;width:28px;height:28px;min-height:0;border-radius:50%;padding:0;margin:0;box-shadow:0 1px 4px #1236}
+.copy svg{width:16px;height:16px}
+.copy:focus-visible{outline:2px solid white}
+.gift{display:block;resize:vertical;border:1px solid #dfcfb2;border-radius:12px;margin-top:12px;line-height:1.6;color:inherit}
+.promptBox{position:relative;margin-top:12px} .gift{margin:0;padding:10px 46px 10px 12px;outline-color:#b78d49} .copy:focus-visible{outline:2px solid #b78d49;outline-offset:2px}
+#preview { aspect-ratio:366/338; object-fit:cover; border-radius:14px }
+#movie { width:100%; aspect-ratio:16/9; margin-top:16px; border-radius:14px; background:#10243d }
+.portrait{border-radius:12px;aspect-ratio:1.1;object-fit:cover;object-position:top}
+#prompts{text-align:left}
+#detail #prompts p{font-size:14px;line-height:1.6;margin:9px 0}
+#prompts h3{font-size:15px;margin:16px 0 0;color:#815618}
+#prompts textarea{height:8em}
+#prompts [role=status]:empty{display:none}
+</style>
+<header><h1><a href="#home">ゆり姉のAIオフィス</a></h1><p>初心者でも使えるAI資料室</p></header>
+<main>
+<section id="home">
+<div class="art office"><img src="office.png" alt="デスクに並ぶ仲間と中央に立つ白猫が迎えるAIオフィス"></div>
+<div class="label">THEATER</div>
+<a class="room" href="#theater">
+  <video class="art" id="preview" autoplay muted loop playsinline src="preview.mp4" aria-hidden="true"></video>
+  <span><strong>シアタールーム</strong><span class="cta">動画を見る　›</span></span>
+</a>
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20v5H2zM4 13v9h16v-9M12 8v14M12 8C0 8 5-5 12 8C19-5 24 8 12 8Z"/></svg>WELCOME GIFT</div>
+
+<nav id="rooms" aria-label="資料室">
+<a class="room" href="#muse"><span class="art muse"><img src="office.png" alt=""></span><span><strong>Muse資料室</strong><span class="cta">資料室に入る　›</span></span></a>
+</nav>
+</section>
+<section id="detail" hidden>
+<a class="back" href="#home">‹　トップに戻る</a>
+<article class="present"><div class="summary"><img class="art portrait" src="room.jpg" alt="お部屋でしっぽをブラッシングする白猫">
+<div><div class="label" style="letter-spacing:.04em">第1弾・期間限定プレゼント</div>
+<h2>Museのお部屋プロンプト</h2>
+<p id="notice" role="status">配布準備中</p>
+<button id="receive" disabled>プレゼントを受け取る</button></div></div>
+<section hidden id="prompts">
+  <p>見に行く時間で、自分のMuseが違うことをしている部屋を作るプロンプトです。</p>
+  <p><b>お部屋だけ作りたい人</b> → ①を使ってください。<br>
+  <b>オフィスも切り替えて見たい人</b> → ①でお部屋を作ったあと、②も送ってください。</p>
+  <p>（　）の中だけ、自分の子に合わせて変えてください。やっていることは、その子の性格や仕事に合わせてMuseが考えます。</p>
+  <section><h3>① お部屋だけ作るプロンプト</h3></section>
+  <section><h3>② オフィス切り替え用・追加プロンプト</h3>
+  <p>①のお部屋ができたら、続けてこれを送ってください。</p></section>
+</section><template id='field'><div class="promptBox"><button class="copy" aria-label="プロンプトをコピー" title="プロンプトをコピー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button><textarea class="gift" readonly aria-label="Museのお部屋プロンプト"></textarea></div><p role="status"></p></template>
+</article>
+</section>
+</main>
+<section id="theater" hidden>
+  <a class="back" href="#home">‹　トップに戻る</a>
+  <h2>シアタールーム</h2>
+  <video id="movie" controls muted loop playsinline preload="none" src="theater.mp4"></video>
+</section>
+<script src="gift.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+function route(){
+ const muse=location.hash==='#muse';
+ const theater = location.hash === '#theater';
+ el('home').hidden = muse || theater;
+ el('theater').hidden = !theater;
+ for (const video of document.querySelectorAll('video')) {
+   if (video.closest('section').hidden) {
+     video.pause();
+   } else {
+     video.muted = true;
+     video.play().catch(() => {});
+   }
+ }
+ el('detail').hidden=!muse;
+ document.title=(muse?'Muse資料室 | ':theater?'シアタールーム | ':'')+'ゆり姉のAIオフィス';
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+if (window.musePrompts?.length === 2 && window.musePrompts.every(text => text.trim())) {
+  el('notice').textContent = '';
+  el('receive').disabled = false;
+  el('receive').onclick = () => {
+    el('prompts').hidden = false;
+    el('receive').hidden = true;
+    el('notice').textContent = '各枠の右上からコピーできます。';
+  };
+  document.querySelectorAll('#prompts section').forEach((section, index) => {
+    section.append(el('field').content.cloneNode(true));
+    const field = section.querySelector('textarea');
+    const button = section.querySelector('button');
+    const status = section.querySelector('[role=status]');
+    const number = ['①','②'][index];
+    field.value = window.musePrompts[index];
+    field.setAttribute('aria-label', section.querySelector('h3').textContent);
+    button.setAttribute('aria-label', number + 'の本文をコピー');
+    button.onclick = async () => {
+      document.querySelectorAll('#prompts [role=status]').forEach(item => item.textContent = '');
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = number + 'をコピーしました。';
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = '選択した本文を長押しして「コピー」を選んでください。';
+      }
+    };
+  });
+}
+</script>
+</html>
+
+
