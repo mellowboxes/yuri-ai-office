@@ -34,7 +34,7 @@ h2{font-size:clamp(16px,4.65vw,26px)}
 .room:hover .cta,button:enabled:hover{background:#275479}
 #detail{max-width:470px;margin:auto}
 .back{display:block;text-align:left;font-weight:bold;padding:12px 0 18px}
-.summary{display:flex;align-items:center;gap:5%;text-align:left;margin:0}
+.summary{display:flex;align-items:center;gap:12px;text-align:left;margin:0}.summary>div:last-child{flex:1;min-width:0;text-align:center}
 #detail .art{width:29%;max-width:122px;flex:none;box-shadow:0 0 0 2px #d4b372}
 #detail .label{display:block;margin:0 0 6px;font-size:clamp(12px,3.5vw,15px)}
 #detail .label:before,#detail .label:after{display:none}
@@ -53,7 +53,7 @@ video{max-width:100%}
 #detail .label{font-size:clamp(11px,3.2vw,14px);letter-spacing:0!important}
 #detail p{font-size:12px}
 #notice:empty{display:none}
-#receive{width:auto;font-size:13px;margin:6px 0 0;min-height:32px;padding:5px 13px}
+#receive{width:min(100%,170px);font-size:13px;margin:8px auto 0;min-height:32px;padding:5px 13px}
 .copy{position:absolute;top:8px;right:8px;width:28px;height:28px;min-height:0;border-radius:50%;padding:0;margin:0;box-shadow:0 1px 4px #1236}
 .copy svg{width:16px;height:16px}
 .copy:focus-visible{outline:2px solid white}
@@ -67,7 +67,7 @@ video{max-width:100%}
 #prompts h3{font-size:15px;margin:16px 0 0;color:#815618}
 #prompts textarea{height:8em}
 #prompts [role=status]:empty{display:none}
-.skill-entry{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px;background:#fffdf7;border:1px solid #d5b675;border-radius:20px;text-align:left}.skill-entry img{width:29%;max-width:122px;aspect-ratio:1;object-fit:cover;border-radius:12px}.skill-entry span{flex:1;text-align:center}.skill-entry strong{display:block;font-size:16px}.skill-entry .cta{max-width:170px;margin:8px auto 0;padding:7px;font-size:14px}
+.skill-entry{display:flex;align-items:center;gap:12px;margin-top:16px;padding:11px;background:#fffdf7;border:1px solid #d5b675;border-radius:20px;text-align:left}.skill-entry img{width:29%;max-width:122px;aspect-ratio:1;object-fit:cover;border-radius:12px}.skill-entry span{flex:1;text-align:center}.skill-entry strong{display:block;font-size:16px}.skill-entry .cta{max-width:170px;margin:8px auto 0;padding:7px;font-size:14px}
 </style>
 <header><h1><a href="#home">ゆり姉のAIオフィス</a></h1><p>初心者でも使えるAI資料室</p></header>
 <main>
@@ -163,6 +163,7 @@ if (window.musePrompts?.length === 2 && window.musePrompts.every(text => text.tr
 }
 </script>
 </html>
+
 
 
 
