@@ -67,7 +67,7 @@ video{max-width:100%}
 #prompts h3{font-size:15px;margin:16px 0 0;color:#815618}
 #prompts textarea{height:8em}
 #prompts [role=status]:empty{display:none}
-.skill-embed{margin-top:24px}.skill-embed iframe{display:block;width:100%;height:900px;border:0;border-radius:16px}
+.skill-entry{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px;background:#fffdf7;border:1px solid #d5b675;border-radius:20px;text-align:left}.skill-entry img{width:29%;max-width:122px;aspect-ratio:1;object-fit:cover;border-radius:12px}.skill-entry span{flex:1;text-align:center}.skill-entry strong{display:block;font-size:16px}.skill-entry .cta{max-width:170px;margin:8px auto 0;padding:7px;font-size:14px}
 </style>
 <header><h1><a href="#home">ゆり姉のAIオフィス</a></h1><p>初心者でも使えるAI資料室</p></header>
 <main>
@@ -101,7 +101,7 @@ video{max-width:100%}
   <p>①のお部屋ができたら、続けてこれを送ってください。</p></section>
 </section><template id='field'><div class="promptBox"><button class="copy" aria-label="プロンプトをコピー" title="プロンプトをコピー"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button><textarea class="gift" readonly aria-label="Museのお部屋プロンプト"></textarea></div><p role="status"></p></template>
 </article>
-<div class="skill-embed"><iframe id="skillPage" src="skills.html" title="AIへの頼み方15選" loading="lazy"></iframe></div>
+<a class="skill-entry" href="skills.html"><img src="skills.jpg" alt="スキルプロンプトの案内画像"><span><strong>AIへの頼み方15選</strong><span class="cta">プロンプトを開く　›</span></span></a>
 </section>
 </main>
 <section id="theater" hidden>
@@ -112,8 +112,6 @@ video{max-width:100%}
 <script src="gift.js"></script>
 <script>
 const el=id=>document.getElementById(id);
-const skillFrame=el('skillPage');
-window.addEventListener('message',event=>{if(event.source===skillFrame.contentWindow && event.data?.type==='skill-height'){skillFrame.style.height=event.data.height+'px'}});
 function route(){
  const muse=location.hash==='#muse';
  const theater = location.hash === '#theater';
@@ -165,6 +163,7 @@ if (window.musePrompts?.length === 2 && window.musePrompts.every(text => text.tr
 }
 </script>
 </html>
+
 
 
 
