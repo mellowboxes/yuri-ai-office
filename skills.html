@@ -335,5 +335,12 @@ main.addEventListener("click", function (e) {
   }
 });
 </script>
-</body>
+<script>
+window.addEventListener('load',()=>{
+  const sendHeight=()=>parent.postMessage({type:'skill-height',height:document.documentElement.scrollHeight},'*');
+  sendHeight();
+  new ResizeObserver(sendHeight).observe(document.body);
+});
+</script></body>
 </html>
+
